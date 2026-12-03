@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPR 2.0 – Systematic Literature Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2ff; color:#3730a3; margin:2px 4px 2px 0; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:#f1f5f9; }
+  details > summary { cursor:pointer; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- HEADER -->
+<header class="bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <p class="text-emerald-300 text-sm font-semibold tracking-wide uppercase">Systematic Literature Review · Business Informatics · 2026</p>
+    <h1 class="text-3xl md:text-4xl font-bold mt-2">Business Process Reengineering 2.0</h1>
+    <p class="text-lg text-slate-300 mt-1">AI-enabled process change and “paving the cow paths”</p>
+    <div class="mt-6 bg-slate-800 rounded-xl p-5 border border-slate-700">
+      <p class="text-xs uppercase tracking-wide text-indigo-300 font-semibold">Research question</p>
+      <p class="mt-1 text-slate-100">How does AI-enabled process change (RPA, process mining, generative AI) differ from classic BPR, and under what conditions does it lead to real process redesign rather than automating existing inefficient processes (“paving the cow paths”)?</p>
+    </div>
+    <p class="text-sm text-slate-400 mt-4">Liana Strazdiņa · Practical work for Doc. Ilze Birzniece · Workshop by Prof. Ingars Eriņš</p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+
+<!-- KPI CARDS -->
+<section class="grid grid-cols-2 md:grid-cols-5 gap-4">
+  <div class="card p-5"><p class="text-sm text-slate-500">Identified (Lens)</p><p class="text-3xl font-bold text-slate-900">589</p><p class="text-xs text-slate-500">title / abstract / keyword query</p></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">After filters</p><p class="text-3xl font-bold text-slate-900">393</p><p class="text-xs text-slate-500">2018–2026, journal + conference</p></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Unique (Zotero)</p><p class="text-3xl font-bold text-slate-900">389</p><p class="text-xs text-slate-500">4 duplicates merged</p></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Included (Elicit)</p><p class="text-3xl font-bold text-slate-900">64</p><p class="text-xs text-slate-500">325 excluded · 63 unique*</p></div>
+  <div class="card p-5 col-span-2 md:col-span-1 border-emerald-300"><p class="text-sm text-slate-500">Full texts analysed</p><p class="text-3xl font-bold text-emerald-700">7</p><p class="text-xs text-slate-500">NotebookLM (RAG)</p></div>
+</section>
+<p class="text-xs text-slate-500 -mt-5">* One paper was listed twice in Elicit (2024 online-first and 2026 issue version of the same Inderscience article).</p>
+
+<!-- SEARCH STRATEGY -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Search strategy</h2>
+  <div class="grid md:grid-cols-3 gap-6 mt-4 text-sm">
+    <div>
+      <p class="font-semibold text-indigo-700">Database selection (SearchSmart)</p>
+      <p class="mt-1">Filters: Business, Management &amp; Accounting; Computer Science; Decision Sciences; systematic Boolean searching; open databases. 22 of 100 databases matched. <b>Lens</b> was chosen as primary source (largest subject coverage, 18.36M records, full Boolean support, RIS export); AIS eLibrary and Dimensions were shortlisted.</p>
+    </div>
+    <div class="md:col-span-2">
+      <p class="font-semibold text-indigo-700">Boolean query (Lens, title / abstract / keyword fields)</p>
+      <pre class="mt-1 bg-slate-100 rounded-lg p-3 text-xs whitespace-pre-wrap">("business process reengineering" OR "business process re-engineering" OR "process redesign" OR "BPR 2.0" OR "reengineering 2.0" OR "process innovation")
+AND ("artificial intelligence" OR "generative AI" OR "robotic process automation" OR RPA OR "process mining" OR "intelligent automation" OR hyperautomation)</pre>
+      <p class="mt-2 text-slate-600">Screening criteria (Elicit): peer-reviewed journal/conference papers addressing BOTH business process reengineering / redesign / BPM AND AI, RPA, process mining or generative AI; preprints, repository uploads, papers without abstracts and unrelated domains excluded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS ROW 1 -->
+<section class="grid md:grid-cols-2 gap-6">
+  <div class="card p-6">
+    <h2 class="text-lg font-bold text-slate-900">PRISMA screening funnel</h2>
+    <p class="text-sm text-slate-500">Records remaining at each stage</p>
+    <div class="h-72 mt-3"><canvas id="funnel"></canvas></div>
+  </div>
+  <div class="card p-6">
+    <h2 class="text-lg font-bold text-slate-900">Publications by year</h2>
+    <p class="text-sm text-slate-500">All 389 screened records — the topic has exploded since generative AI (2025–26)</p>
+    <div class="h-72 mt-3"><canvas id="years"></canvas></div>
+  </div>
+</section>
+
+<!-- CHARTS ROW 2 -->
+<section class="grid md:grid-cols-2 gap-6">
+  <div class="card p-6">
+    <h2 class="text-lg font-bold text-slate-900">Study methodology</h2>
+    <p class="text-sm text-slate-500">7 full-text papers</p>
+    <div class="h-72 mt-3"><canvas id="methods"></canvas></div>
+  </div>
+  <div class="card p-6">
+    <h2 class="text-lg font-bold text-slate-900">Technology studied</h2>
+    <p class="text-sm text-slate-500">Number of the 7 papers covering each technology (a paper can cover several)</p>
+    <div class="h-72 mt-3"><canvas id="tech"></canvas></div>
+  </div>
+</section>
+
+<!-- LITERATURE MATRIX -->
+<section class="card p-6">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">Literature matrix</h2>
+      <p class="text-sm text-slate-500">Click a row to open the paper (DOI) in a new tab.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <input id="q" type="search" placeholder="Search title, author, finding…" class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64">
+      <select id="fMethod" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"><option value="">All methods</option></select>
+      <select id="fApproach" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"><option value="">All approaches</option></select>
+    </div>
+  </div>
+  <div class="overflow-x-auto mt-4">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-100 text-slate-600 text-left">
+        <tr><th class="p-3">Author &amp; year</th><th class="p-3">Title / venue</th><th class="p-3">Method &amp; sample</th><th class="p-3">Technology</th><th class="p-3">Approach</th><th class="p-3">Key finding</th></tr>
+      </thead>
+      <tbody id="rows" class="divide-y divide-slate-200"></tbody>
+    </table>
+  </div>
+  <p id="count" class="text-xs text-slate-500 mt-2"></p>
+</section>
+
+<!-- BPR 1.0 vs 2.0 + COW PATH -->
+<section class="grid md:grid-cols-2 gap-6">
+  <div class="card p-6">
+    <h2 class="text-xl font-bold text-slate-900">BPR 1.0 vs. “BPR 2.0”</h2>
+    <table class="w-full text-sm mt-3">
+      <thead class="text-left text-slate-500"><tr><th class="py-2"></th><th class="py-2">Classic BPR (1990s)</th><th class="py-2">AI-era redesign</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><td class="py-2 font-semibold">Core idea</td><td>Radical, one-off redesign: “don’t automate, obliterate” (Hammer, 1990)</td><td>BPR’s logic returns in a “translated resurgence” under new labels such as agentic BPM (Madsen &amp; Slåtten, 2026)</td></tr>
+        <tr><td class="py-2 font-semibold">Rhythm</td><td>Big-bang projects</td><td>Continuous, closed-loop improvement with LLMs (Araújo et al., 2026)</td></tr>
+        <tr><td class="py-2 font-semibold">Technology</td><td>IT as enabler of the new process</td><td>Process mining, OCR/text recognition, LLMs and AI agents</td></tr>
+        <tr><td class="py-2 font-semibold">Value</td><td>Dramatic cost / time gains</td><td>No direct AI effect; value flows through BPM capabilities (Zebec &amp; Indihar Štemberger, 2024)</td></tr>
+        <tr><td class="py-2 font-semibold">People</td><td>Downsizing, top-down</td><td>“Human in the loop” approval gates (Merli et al., 2024; Schulte et al., 2025)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card p-6">
+    <h2 class="text-xl font-bold text-slate-900">Two meanings of “paving the cow paths”</h2>
+    <div class="mt-3 space-y-4 text-sm">
+      <div class="border-l-4 border-rose-400 pl-4">
+        <p class="font-semibold text-slate-900">Negative: automating a broken process</p>
+        <p>Putting technology on top of an inefficient process only makes it run faster. Hammer (1990) told companies to stop paving the cow paths and redesign instead. Madsen &amp; Slåtten (2026) apply the same boundary to AI: AI assistants layered on legacy routines are not reengineering.</p>
+      </div>
+      <div class="border-l-4 border-emerald-500 pl-4">
+        <p class="font-semibold text-slate-900">Positive: formalising the paths people actually use</p>
+        <p>Process mining reveals how work really flows (Cherni et al., 2019), and LLM-based checking can flag “positive deviance”: practice that differs from documentation in a useful way and may deserve to become the official process (Schulte et al., 2025).</p>
+      </div>
+      <p class="text-slate-600 italic">Thesis tension: when should a discovered path be paved, and when should it be removed?</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONSENSUS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Evidence check (Consensus)</h2>
+  <p class="text-sm mt-2"><b>Question:</b> Does implementing RPA or AI without prior process redesign deliver smaller performance gains than combining automation with business process reengineering?</p>
+  <p class="text-sm mt-2"><b>Synthesised answer: “Yes”.</b> Automating a process in its current form transfers existing inefficiencies into the robot, while optimising the process first lets automation capture its full potential. The evidence is mainly conceptual and case-based, and a minority of authors argue redesign is not strictly necessary. The Consensus Meter was not shown (fewer than 5 directly answering papers), so the synthesised consensus figure was used. Two highly cited RPA papers found here were added as additional sources (Hofmann et al., 2020; van der Aalst et al., 2018).</p>
+</section>
+
+<!-- SYNTHESIS & GAPS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Synthesis &amp; research gaps</h2>
+  <div class="mt-3 bg-indigo-50 border border-indigo-100 rounded-xl p-5 text-sm leading-relaxed">
+    <p class="text-xs uppercase tracking-wide text-indigo-700 font-semibold mb-2">Synthesis (polished with Paperpal)</p>
+    <p>Hammer (1990) cautioned that automating old processes merely “paves the cow paths”, and the reviewed studies show that this idea is re-emerging in the context of AI (Madsen &amp; Slåtten, 2026). In a survey of 448 EU firms, AI adoption did not directly improve organisational performance; its benefits operated only through BPM capabilities, and among these, only radical redesign directly improved process performance (Zebec &amp; Indihar Štemberger, 2024). A case study of an Italian furniture company shows a similar pattern: text recognition AI was effective only when the company also changed the document flow and required suppliers to use a standard format (Merli et al., 2024). However, the authors do not fully agree. Araújo et al. (2026) argue that LLMs are better suited to continuous small improvements than to major one-off redesign, while most studies retain a human in the loop (Schulte et al., 2025). This issue remains largely untested in reporting or BI processes, where companies often transfer old reports to new tools.</p>
+  </div>
+
+  <h3 class="text-lg font-bold text-slate-900 mt-6">Where the authors disagree</h3>
+  <div class="grid md:grid-cols-2 gap-4 mt-3 text-sm">
+    <div class="border border-slate-200 rounded-xl p-4"><p class="font-semibold">Radical vs. continuous change</p><p class="mt-1">Madsen &amp; Slåtten (2026) see AI reopening radical, end-to-end redesign; Araújo et al. (2026) see LLMs’ strength in continuous, incremental improvement. Zebec &amp; Indihar Štemberger (2024) find both matter: incremental improvement supports decision-making, radical redesign drives process performance.</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><p class="font-semibold">Automate first or redesign first?</p><p class="mt-1">Automating existing processes showed no direct effect on process performance (Zebec &amp; Indihar Štemberger, 2024). In practice, Merli et al. (2024) changed the flow together with the AI and standardised supplier documents after go-live, while publishers mostly use generative AI for task-level work because of copyright and skills barriers (Ryzhko et al., 2024).</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><p class="font-semibold">Direct value or capability-mediated value?</p><p class="mt-1">AI adoption had no significant direct effect on organisational performance; value is mediated by BPM capabilities (Zebec &amp; Indihar Štemberger, 2024). Araújo et al. (2026) and Madsen &amp; Slåtten (2026) likewise tie AI value to process management, data architecture and governance.</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><p class="font-semibold">Human in the loop vs. agentic autonomy</p><p class="mt-1">Merli et al. (2024), Schulte et al. (2025) and Araújo et al. (2026) keep humans as approvers; Madsen &amp; Slåtten (2026) describe agentic BPM moving toward autonomy, warning that it revives BPR’s old risks (opacity, loss of human discretion).</p></div>
+  </div>
+
+  <h3 class="text-lg font-bold text-slate-900 mt-6">Three research gaps</h3>
+  <ol class="mt-3 space-y-3 text-sm list-decimal pl-5">
+    <li><b>Task automation vs. real redesign is not separated empirically.</b> Studies call for distinguishing local AI task assistance from genuine process redesign; agentic and LLM frameworks have not been tested for whether they restructure processes or repackage automation (Madsen &amp; Slåtten, 2026; Araújo et al., 2026).</li>
+    <li><b>Little evidence from live enterprise systems, especially ERP and BI/reporting.</b> ERP integration so far covers narrow intake tasks (Merli et al., 2024), coherence checking was tested in limited settings (Schulte et al., 2025), and longitudinal field studies are missing (Araújo et al., 2026). No reviewed study examines reporting/BI processes, where legacy reports are often migrated one-to-one.</li>
+    <li><b>The boundary between human oversight and autonomous adaptation is unvalidated in knowledge work.</b> Cross-sectional evidence (Zebec &amp; Indihar Štemberger, 2024), review burden from LLM notifications (Schulte et al., 2025) and governance risks of agentic systems (Madsen &amp; Slåtten, 2026) leave open how approval gates should be designed.</li>
+  </ol>
+</section>
+
+<!-- BIBLIOGRAPHY -->
+<section class="card p-6">
+  <details>
+    <summary class="text-xl font-bold text-slate-900">APA 7th bibliography (10 sources) ▾</summary>
+    <ul class="mt-4 space-y-3 text-sm pl-6" style="text-indent:-1.5rem">
+      <li>Araújo, A. S., Mamede, H. S., Santos, V., &amp; Filipe, V. (2026). Continuous business process improvement driven by large language models. <i>IEEE Access, 14</i>. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1109/ACCESS.2026.3694469">https://doi.org/10.1109/ACCESS.2026.3694469</a></li>
+      <li>Cherni, J., Martinho, R., &amp; Ghannouchi, S. A. (2019). Towards improving business processes based on preconfigured KPI target values, process mining and redesign patterns. <i>Procedia Computer Science, 164</i>, 279–284. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1016/j.procs.2019.12.184">https://doi.org/10.1016/j.procs.2019.12.184</a></li>
+      <li>Hammer, M. (1990). Reengineering work: Don’t automate, obliterate. <i>Harvard Business Review, 68</i>(4), 104–112. <a class="text-indigo-700 underline" target="_blank" href="https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate">https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate</a> <span class="chip">theory source</span></li>
+      <li>Hofmann, P., Samp, C., &amp; Urbach, N. (2020). Robotic process automation. <i>Electronic Markets, 30</i>(1), 99–106. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1007/s12525-019-00365-8">https://doi.org/10.1007/s12525-019-00365-8</a> <span class="chip">other source</span></li>
+      <li>Madsen, D. Ø., &amp; Slåtten, K. (2026). Business process reengineering in the age of generative and agentic AI: Translation, persistence, and renewed relevance. <i>Administrative Sciences, 16</i>(8), 364. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.3390/admsci16080364">https://doi.org/10.3390/admsci16080364</a></li>
+      <li>Merli, M., Ciarapica, F. E., Varghese, K. C., &amp; Bevilacqua, M. (2024). Artificial intelligence approach to business process re-engineering the information flow of warehouse shipping orders: An Italian case study. <i>Applied Sciences, 14</i>(21), 9894. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.3390/app14219894">https://doi.org/10.3390/app14219894</a></li>
+      <li>Ryzhko, O., Krainikova, T., Vodolazka, S., &amp; Sokolova, K. (2024). Generative AI changes the book publishing industry: Reengineering of business processes. <i>Communication &amp; Society, 37</i>(3), 255–271. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.15581/003.37.3.255-271">https://doi.org/10.15581/003.37.3.255-271</a></li>
+      <li>Schulte, M., Franzoi, S., Köhne, F., &amp; vom Brocke, J. (2025). Toward LLM-enabled business process coherence checking based on multi-level process documentation. <i>Process Science, 2</i>, 22. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1007/s44311-025-00024-6">https://doi.org/10.1007/s44311-025-00024-6</a></li>
+      <li>van der Aalst, W. M. P., Bichler, M., &amp; Heinzl, A. (2018). Robotic process automation. <i>Business &amp; Information Systems Engineering, 60</i>(4), 269–272. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1007/s12599-018-0542-4">https://doi.org/10.1007/s12599-018-0542-4</a> <span class="chip">other source</span></li>
+      <li>Zebec, A., &amp; Indihar Štemberger, M. (2024). Creating AI business value through BPM capabilities. <i>Business Process Management Journal, 30</i>(8), 1–26. <a class="text-indigo-700 underline" target="_blank" href="https://doi.org/10.1108/BPMJ-07-2023-0566">https://doi.org/10.1108/BPMJ-07-2023-0566</a></li>
+    </ul>
+  </details>
+</section>
+
+<footer class="text-xs text-slate-500 pb-10">Tools: SearchSmart · Lens · Zotero · Consensus · Elicit · ResearchRabbit · NotebookLM · Paperpal. All sources are real records in the author’s Zotero library with verifiable DOIs or URLs.</footer>
+</main>
+
+<script>
+// ---------- Data ----------
+const papers = [
+  {a:"Madsen & Slåtten", y:2026, t:"Business process reengineering in the age of generative and agentic AI", v:"Administrative Sciences (MDPI)", m:"Conceptual", s:"Perspective article; interpretive synthesis of BPR, management-fashion and AI-BPM literature", tech:["Generative / LLM AI","Agentic AI","Process mining"], ap:"Redesign", f:"BPR’s core logic is in a “translated resurgence”: generative and agentic AI make radical redesign feasible again under new labels, while old governance risks persist.", doi:"10.3390/admsci16080364"},
+  {a:"Zebec & Indihar Štemberger", y:2024, t:"Creating AI business value through BPM capabilities", v:"Business Process Management Journal (Emerald)", m:"Survey / SEM", s:"Survey of 448 EU organisations; CFA and structural equation modelling", tech:["AI adoption (general)","Process automation"], ap:"Automation + redesign", f:"AI adoption has no direct effect on organisational performance; value is mediated by BPM capabilities. Radical redesign drives process performance; incremental improvement supports decision-making.", doi:"10.1108/BPMJ-07-2023-0566"},
+  {a:"Araújo et al.", y:2026, t:"Continuous business process improvement driven by large language models", v:"IEEE Access", m:"Systematic review + framework", s:"SLR of 49 studies (2020–2025) and conceptual framework", tech:["Generative / LLM AI","Process mining","Process automation"], ap:"Redesign", f:"Proposes the LLM-CBPI closed-loop framework and identifies 17 research gaps; LLMs fit continuous improvement with human approval gates.", doi:"10.1109/ACCESS.2026.3694469"},
+  {a:"Cherni, Martinho & Ghannouchi", y:2019, t:"Towards improving business processes based on preconfigured KPI target values, process mining and redesign patterns", v:"Procedia Computer Science (Elsevier)", m:"Conceptual", s:"Methodology proposal extending the BPM lifecycle; illustrated with healthcare scenarios", tech:["Process mining"], ap:"Redesign", f:"KPI targets set at design time, process mining diagnoses deviations at run time, and catalogued redesign patterns close the improvement loop.", doi:"10.1016/j.procs.2019.12.184"},
+  {a:"Merli et al.", y:2024, t:"AI approach to business process re-engineering the information flow of warehouse shipping orders", v:"Applied Sciences (MDPI)", m:"Case study", s:"Single-company case, Italian luxury furniture manufacturer, 4-month implementation", tech:["OCR / text recognition AI"], ap:"Redesign", f:"Reliability rose from ~90% to ~99%, documents needing human attention fell from 8% to 4% after supplier documents were standardised, saving about 1–1.5 FTE.", doi:"10.3390/app14219894"},
+  {a:"Schulte et al.", y:2025, t:"Toward LLM-enabled business process coherence checking based on multi-level process documentation", v:"Process Science (Springer)", m:"Design science", s:"DSR: 6 expert interviews, benchmark on 12 process models, 2 focus groups", tech:["Generative / LLM AI"], ap:"Automation + redesign", f:"An LLM artefact detects inconsistencies between process descriptions, models and policies, flagging both compliance issues and redesign opportunities; humans decide.", doi:"10.1007/s44311-025-00024-6"},
+  {a:"Ryzhko et al.", y:2024, t:"Generative AI changes the book publishing industry: Reengineering of business processes", v:"Communication & Society", m:"Qualitative (interviews + documents)", s:"7 expert interviews, analysis of 5 policy documents and 32 web materials", tech:["Generative / LLM AI"], ap:"Redesign", f:"Identifies 8 publishing processes being reengineered with AI; adoption is slowed by copyright uncertainty and skills gaps, so use is often task-level.", doi:"10.15581/003.37.3.255-271"}
+];
+
+// ---------- Palette (validated default categorical palette) ----------
+const C = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#6a4ce2"];
+const INK = "#191919", INK2 = "#666666", GRID = "#e5e7eb";
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.color = INK2;
+Chart.defaults.plugins.tooltip.backgroundColor = "#1e293b";
+Chart.defaults.plugins.tooltip.padding = 10;
+const barBase = {borderRadius:4, borderSkipped:"start", borderColor:"#ffffff", borderWidth:2, maxBarThickness:42};
+const valueLabel = { id:"valueLabel", afterDatasetsDraw(c){ const {ctx}=c; ctx.save(); ctx.fillStyle=INK; ctx.font="600 12px "+Chart.defaults.font.family;
+  c.data.datasets.forEach((d,i)=>c.getDatasetMeta(i).data.forEach((el,j)=>{ const v=d.data[j];
+    if(c.options.indexAxis==="y"){ ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillText(v, el.x+6, el.y); }
+    else { ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(v, el.x, el.y-4); } })); ctx.restore(); } };
+
+// PRISMA funnel
+new Chart(document.getElementById("funnel"), { type:"bar", plugins:[valueLabel],
+  data:{ labels:["Identified in Lens","After year/type filters","Unique after Zotero dedup","Included in Elicit screening","Full texts analysed"],
+         datasets:[{ data:[589,393,389,64,7], backgroundColor:C[0], ...barBase }]},
+  options:{ indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ x:{grid:{color:GRID}, border:{display:false}, suggestedMax:680}, y:{grid:{display:false}, ticks:{color:INK}} } } });
+
+// Publications by year (all 389 screened records)
+new Chart(document.getElementById("years"), { type:"bar", plugins:[valueLabel],
+  data:{ labels:["2018","2019","2020","2021","2022","2023","2024","2025","2026"],
+         datasets:[{ label:"Records", data:[4,7,11,13,19,21,45,118,151], backgroundColor:C[0], ...barBase }]},
+  options:{ maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ y:{grid:{color:GRID}, border:{display:false}, suggestedMax:170}, x:{grid:{display:false}} } } });
+
+// Methods doughnut
+const mCount = {}; papers.forEach(p=>mCount[p.m]=(mCount[p.m]||0)+1);
+const mLabels = Object.keys(mCount);
+new Chart(document.getElementById("methods"), { type:"doughnut",
+  data:{ labels:mLabels.map(l=>`${l} (${mCount[l]})`), datasets:[{ data:mLabels.map(l=>mCount[l]), backgroundColor:C.slice(0,mLabels.length), borderColor:"#ffffff", borderWidth:2 }]},
+  options:{ maintainAspectRatio:false, cutout:"60%", plugins:{ legend:{ position:"right", labels:{ color:INK, boxWidth:12, boxHeight:12, useBorderRadius:true, borderRadius:3 } } } } });
+
+// Technology bar
+const tCount = {}; papers.forEach(p=>p.tech.forEach(t=>tCount[t]=(tCount[t]||0)+1));
+const tLabels = Object.keys(tCount).sort((a,b)=>tCount[b]-tCount[a]);
+new Chart(document.getElementById("tech"), { type:"bar", plugins:[valueLabel],
+  data:{ labels:tLabels, datasets:[{ data:tLabels.map(t=>tCount[t]), backgroundColor:C[0], ...barBase }]},
+  options:{ indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ x:{grid:{color:GRID}, border:{display:false}, ticks:{stepSize:1}, suggestedMax:5}, y:{grid:{display:false}, ticks:{color:INK}} } } });
+
+// ---------- Literature matrix ----------
+const fm = document.getElementById("fMethod"), fa = document.getElementById("fApproach"), q = document.getElementById("q");
+[...new Set(papers.map(p=>p.m))].sort().forEach(v=>fm.add(new Option(v,v)));
+[...new Set(papers.map(p=>p.ap))].sort().forEach(v=>fa.add(new Option(v,v)));
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function render(){
+  const term = q.value.toLowerCase();
+  const list = papers.filter(p => (!fm.value || p.m===fm.value) && (!fa.value || p.ap===fa.value) &&
+    (!term || [p.a,p.t,p.v,p.f,p.s,p.tech.join(" ")].join(" ").toLowerCase().includes(term)));
+  document.getElementById("rows").innerHTML = list.sort((a,b)=>b.y-a.y).map(p => `
+    <tr onclick="window.open('https://doi.org/${p.doi}','_blank')" title="Open DOI ${p.doi}">
+      <td class="p-3 font-semibold whitespace-nowrap">${esc(p.a)}<br><span class="text-slate-500 font-normal">${p.y}</span></td>
+      <td class="p-3"><span class="text-indigo-700 underline">${esc(p.t)}</span><br><span class="text-slate-500 text-xs">${esc(p.v)}</span></td>
+      <td class="p-3"><b>${esc(p.m)}</b><br><span class="text-slate-500 text-xs">${esc(p.s)}</span></td>
+      <td class="p-3">${p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</td>
+      <td class="p-3 whitespace-nowrap">${esc(p.ap)}</td>
+      <td class="p-3">${esc(p.f)}</td>
+    </tr>`).join("");
+  document.getElementById("count").textContent = `Showing ${list.length} of ${papers.length} papers`;
+}
+[q,fm,fa].forEach(el=>el.addEventListener("input",render));
+render();
+</script>
+</body>
+</html>
